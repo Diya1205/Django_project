@@ -1,0 +1,81 @@
+{% extends "header.html" %}
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #001f3f, #003366);
+        color: #fff;
+    }
+
+    .success-container {
+        max-width: 500px;
+        margin: 100px auto;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        color: #003366;
+    }
+
+    .success-icon {
+        background-color: #28a745;
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pop 0.4s ease;
+    }
+
+    .success-icon i {
+        color: white;
+        font-size: 50px;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-container h2 {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .success-container p {
+        font-size: 16px;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    .success-container a {
+        padding: 12px 28px;
+        background: #003366;
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        display: inline-block;
+    }
+
+    .success-container a:hover {
+        background: #001f3f;
+    }
+</style>
+
+<div class="success-container">
+    <div class="success-icon">
+        <i class="fa fa-check-circle"></i>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p>Thank you for your purchase. Your order has been placed successfully.</p>
+    <a href="{% url 'index' %}">Return to Home</a>
+</div>
+
+{% endblock %}

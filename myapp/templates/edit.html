@@ -1,0 +1,144 @@
+{% extends "lheader.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+  body {
+    background: linear-gradient(to right, #003366, #004080, #0059b3, #0073e6);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .container{
+    margin-top:100px
+  }
+  .add-property-container {
+    max-width: 900px;
+    margin: 60px auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .add-property-container h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #003366;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .form-column {
+    flex: 1 1 45%;
+    min-width: 260px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+    display: block;
+  }
+
+  .form-control, select {
+    background-color: #f9fafc;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    width: 100%;
+    color: #333;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus, select:focus {
+    outline: none;
+    border-color: #0073e6;
+    box-shadow: 0 0 4px rgba(0, 115, 230, 0.5);
+  }
+
+  .btn-primary {
+    background-color: #0073e6;
+    color: #ffffff;
+    padding: 12px 40px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 20px auto 0;
+  }
+
+  .btn-primary:hover {
+    background-color: #005bb5;
+  }
+</style>
+
+<div class="container">
+  <div class="add-property-container">
+    <h2>Update Your Property</h2>
+
+    {% if msg %}
+      <div class="alert alert-info text-center">{{ msg }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'edit' pk=product.pk %}" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-row">
+        <div class="form-column">
+          <label class="form-label">Property Type</label>
+          <select name="stype1" required>
+            <option hidden disabled>-- Select Property Type --</option>
+            <option value="INDUSTRIAL" {% if product.stype1 == "INDUSTRIAL" %}selected{% endif %}>INDUSTRIAL</option>
+            <option value="RESIDENTIAL" {% if product.stype1 == "RESIDENTIAL" %}selected{% endif %}>RESIDENTIAL</option>
+            <option value="COMMERCIAL" {% if product.stype1 == "COMMERCIAL" %}selected{% endif %}>COMMERCIAL</option>
+            <option value="LAND" {% if product.stype1 == "LAND" %}selected{% endif %}>LAND</option>
+          </select>
+
+          <label class="form-label">Deal Type</label>
+          <select name="stype2" required>
+            <option hidden disabled>-- Select Deal Type --</option>
+            <option value="RENT" {% if product.stype2 == "RENT" %}selected{% endif %}>RENT</option>
+            <option value="SELL" {% if product.stype2 == "SELL" %}selected{% endif %}>SELL</option>
+            <option value="LEASE" {% if product.stype2 == "LEASE" %}selected{% endif %}>LEASE</option>
+          </select>
+
+          <label class="form-label">Property Name</label>
+          <input type="text" class="form-control" name="pname" value="{{ product.pname }}" required>
+
+          <label class="form-label">Location</label>
+          <input type="text" class="form-control" name="location" value="{{ product.location }}" required>
+        </div>
+
+        <div class="form-column">
+          <label class="form-label">Price (₹)</label>
+          <input type="number" class="form-control" name="price" value="{{ product.price }}" required>
+
+          <label class="form-label">Area (sqft)</label>
+          <input type="number" class="form-control" name="area" value="{{ product.area }}" required>
+
+          <label class="form-label">Current Image</label><br>
+          <img src="{{ product.pimage.url }}" height="100px" style="margin-bottom: 10px; border-radius: 10px;"><br>
+
+          <label class="form-label">Update Image</label>
+          <input type="file" class="form-control" name="pimage">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Property</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

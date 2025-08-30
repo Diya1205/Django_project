@@ -1,0 +1,124 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .oakberry-container {
+    
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #003366, #004080, #0059b3, #0073e6);
+    padding: 50px 20px;
+  }
+
+  .oakberry-form-box {
+    margin-top:50px;
+    background: #fff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .oakberry-heading {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #003366;
+  }
+
+  .form-label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #003366;
+  }
+
+  .form-control {
+    height: 48px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    padding-left: 15px;
+  }
+
+  .form-control:focus {
+    border-color: #0073e6;
+    box-shadow: 0 0 5px rgba(0, 115, 230, 0.3);
+  }
+
+  .btn-primary {
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(to right, #003366, #004080, #0059b3, #0073e6);
+    border: none;
+    font-weight: 500;
+    font-size: 18px;
+  }
+
+  .profile-img {
+    display: block;
+    margin: 15px auto;
+    border-radius: 10px;
+    height: 70px;
+  }
+
+  .msg-box {
+    background: #e6f0ff;
+    color: #003366;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+</style>
+
+<div class="oakberry-container">
+  <div class="oakberry-form-box">
+    <h2 class="oakberry-heading">Update Profile</h2>
+
+    {% if msg %}
+      <div class="msg-box">{{ msg }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'uprofile' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="name" class="form-label">Your Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{user.name}}">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Your Email</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{user.email}}" readonly>
+      </div>
+
+      <div class="mb-3">
+        <label for="mobile" class="form-label">Your Mobile</label>
+        <input type="tel" class="form-control" id="mobile" name="mobile" value="{{user.mobile}}">
+      </div>
+
+      <img src="{{user.profile.url}}" class="profile-img" alt="Profile">
+
+      <div class="mb-3">
+        <label for="profile" class="form-label">Profile Picture</label>
+        <input type="file" class="form-control" id="profile" name="profile">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

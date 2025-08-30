@@ -1,0 +1,108 @@
+{% extends 'header.html' %}
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+  /* Container to center the signup form only */
+  .parent {
+    min-height: 100vh;
+    width:100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #003366, #004080, #0059b3, #0073e6);
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Signup form wrapper */
+  .wrapper {
+    width: 100%;
+    max-width: 390px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 20px rgba(0,0,0,0.1);
+  }
+
+  /* Title text */
+  .title-text {
+    text-align: center;
+    font-size: 35px;
+    font-weight: 600;
+    margin-bottom: 30px;
+  }
+
+  /* Form fields */
+  .field {
+    margin-top: 20px;
+  }
+
+  .field input {
+    width: 100%;
+    height: 50px;
+    border-radius: 15px;
+    border: 1px solid lightgrey;
+    padding-left: 15px;
+    font-size: 17px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .field input:focus {
+    border-color: #1a75ff;
+  }
+
+  /* Submit button */
+  .btn {
+    margin-top: 30px;
+    height: 50px;
+    width: 100%;
+    border-radius: 15px;
+    background: linear-gradient(to right, #003366, #004080, #0059b3, #0073e6);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+  }
+
+  .blank{
+    height: 80px;
+  }
+</style>
+
+<div class="parent">
+  <div>
+    <div class="blank">
+    </div>
+      
+    
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <div class="wrapper">
+        {% if msg %}
+      <div class="alert-box">
+        <p>{{ msg }}</p>
+      </div>
+      {% endif %}
+      <div class="title-text">Login</div>
+      <form action="#" method="post" enctype="multipart/form-data">
+        
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="field">
+          <input type="password" id="password" name="password" placeholder="Password" required>
+        </div>
+        
+        <input type="submit" value="login" class="btn">
+
+        <div class="pass-link" style="text-align:center; margin-top: 15px;">
+        <a href="{% url 'forget_password'%}">Forgot password?</a>
+  </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
